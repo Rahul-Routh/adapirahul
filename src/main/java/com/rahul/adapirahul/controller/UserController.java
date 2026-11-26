@@ -1,7 +1,7 @@
 package com.rahul.adapirahul.controller;
 
 import com.rahul.adapirahul.User;
-import com.rahul.adapirahul.UserRepository;
+import com.rahul.adapirahul.repository.UserRepository;
 import com.rahul.adapirahul.dto.ApiResponse;
 import com.rahul.adapirahul.dto.ProfileImageRequest;
 import com.rahul.adapirahul.dto.UserListResponse;

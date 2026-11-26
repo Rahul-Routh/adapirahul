@@ -1,7 +1,7 @@
 package com.rahul.adapirahul.controller;
 
 import com.rahul.adapirahul.User;
-import com.rahul.adapirahul.UserRepository;
+import com.rahul.adapirahul.repository.UserRepository;
 import com.rahul.adapirahul.dto.LoginRequest;
 import com.rahul.adapirahul.dto.LoginResponse;
 import org.springframework.beans.factory.annotation.Autowired;
