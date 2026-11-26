@@ -1,5 +1,6 @@
-package com.rahul.adapirahul;
+package com.rahul.adapirahul.repository;
 
+import com.rahul.adapirahul.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.Optional;
 

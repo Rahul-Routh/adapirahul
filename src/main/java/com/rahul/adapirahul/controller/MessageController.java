@@ -1,11 +1,11 @@
 package com.rahul.adapirahul.controller;
 
+import com.rahul.adapirahul.UserRepository;
 import com.rahul.adapirahul.dto.ApiResponse;
 import com.rahul.adapirahul.dto.MessageListResponse;
 import com.rahul.adapirahul.dto.SendMessageRequest;
 import com.rahul.adapirahul.model.Message;
 import com.rahul.adapirahul.repository.MessageRepository;
-import com.rahul.adapirahul.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
