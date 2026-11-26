@@ -1,11 +1,13 @@
 package com.rahul.adapirahul.controller;
 
-import com.rahul.adapirahul.repository.UserRepository;
 import com.rahul.adapirahul.dto.ApiResponse;
+import com.rahul.adapirahul.dto.ChatHistoryRequest;
+import com.rahul.adapirahul.dto.InboxRequest;
 import com.rahul.adapirahul.dto.MessageListResponse;
 import com.rahul.adapirahul.dto.SendMessageRequest;
 import com.rahul.adapirahul.model.Message;
 import com.rahul.adapirahul.repository.MessageRepository;
+import com.rahul.adapirahul.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -23,6 +25,7 @@ public class MessageController {
     @Autowired
     private UserRepository userRepository;
 
+    // 1. Send a message from User A to User B
     @PostMapping("/send")
     public ResponseEntity<?> sendMessage(@RequestBody SendMessageRequest request) {
         if (request.getSenderId() == null || request.getReceiverId() == null ||
@@ -42,16 +45,19 @@ public class MessageController {
         return ResponseEntity.ok(new MessageListResponse("200", "Message sent", List.of(saved)));
     }
 
-    @GetMapping("/chat")
-    public ResponseEntity<MessageListResponse> getChatHistory(
-            @RequestParam("user1") Long user1,
-            @RequestParam("user2") Long user2) {
+    // 2. Get 1-on-1 chat history between two users (JSON Body)
+    @PostMapping("/chat")
+    public ResponseEntity<?> getChatHistory(@RequestBody ChatHistoryRequest request) {
+        if (request.getUser1() == null || request.getUser2() == null) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(new ApiResponse("400", "user1 and user2 are required"));
+        }
 
-        List<Message> chat = messageRepository.findChatBetweenUsers(user1, user2);
+        List<Message> chat = messageRepository.findChatBetweenUsers(request.getUser1(), request.getUser2());
 
         boolean updated = false;
         for (Message m : chat) {
-            if (m.getReceiverId().equals(user1) && Boolean.FALSE.equals(m.getIsRead())) {
+            if (m.getReceiverId().equals(request.getUser1()) && Boolean.FALSE.equals(m.getIsRead())) {
                 m.setIsRead(true);
                 updated = true;
             }
@@ -63,9 +69,15 @@ public class MessageController {
         return ResponseEntity.ok(new MessageListResponse("200", "Success", chat));
     }
 
-    @GetMapping("/inbox/{userId}")
-    public ResponseEntity<MessageListResponse> getUserInbox(@PathVariable Long userId) {
-        List<Message> messages = messageRepository.findAllByUserId(userId);
+    // 3. Get all messages for a specific user / Inbox (JSON Body)
+    @PostMapping("/inbox")
+    public ResponseEntity<?> getUserInbox(@RequestBody InboxRequest request) {
+        if (request.getUserId() == null) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(new ApiResponse("400", "user_id is required"));
+        }
+
+        List<Message> messages = messageRepository.findAllByUserId(request.getUserId());
         return ResponseEntity.ok(new MessageListResponse("200", "Success", messages));
     }
 }
